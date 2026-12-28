@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGTL — Royal Blue Gemological Lab Studio</title>
+<script src="https://jsdelivr.net"></script>
+<style>
+  :root {
+    --primary: #061844;
+    --accent: #c59b27;
+    --bg-card: #ffffff;
+    --border-col: #061844;
+    --banner-bg: #061844;
+    --banner-txt: #facc15;
+    --tint-bg: #eef4ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: #e2e8f0; color: #1f2937; }
+
+  .topbar {
+    background: linear-gradient(90deg, #04102e 0%, #0b2463 100%);
+    color: #fff; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    border-bottom: 2px solid var(--accent);
+  }
+  .topbar h1 { font-size: 15px; color: #facc15; letter-spacing: 0.4px; }
+  .topbar-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn {
+    padding: 7px 12px; border: none; border-radius: 5px; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .btn-gold { background: #eab308; color: #061844; }
+  .btn-green { background: #16a34a; color: #fff; }
+  .btn-blue { background: #2563eb; color: #fff; }
+  .btn-dark { background: #334155; color: #fff; }
+  .btn-red { background: #dc2626; color: #fff; }
+
+  .main-container {
+    display: flex; flex-wrap: wrap; gap: 16px; padding: 14px; max-width: 1440px; margin: 0 auto;
+  }
+  .sidebar {
+    flex: 1 1 360px; max-width: 440px; background: #fff; border-radius: 8px; padding: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  .preview-area {
+    flex: 2 1 500px; background: #cbd5e1; border-radius: 8px; padding: 16px;
+    display: flex; flex-direction: column; align-items: center; overflow-x: auto;
+  }
+
+  .section-box { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-bottom: 12px; background: #f8fafc; }
+  .section-title { font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase; margin-bottom: 8px; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .form-group { margin-bottom: 8px; }
+  label { display: block; font-size: 11px; font-weight: 700; color: #334155; margin-bottom: 3px; }
+  input, select {
+    width: 100%; padding: 6px 8px; border: 1px solid #94a3b8; border-radius: 4px; font-size: 12px; background: #fff;
+  }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; justify-content: center; }
+  .tab-btn {
+    padding: 8px 14px; border-radius: 20px; border: 1.5px solid var(--primary); background: #fff;
+    color: var(--primary); font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--primary); color: #facc15; border-color: var(--accent); }
+
+  /* ================= RICH CR80 POCKET CARD (85.6mm x 54mm) ================= */
+  .cr80-card {
+    width: 85.6mm; height: 54mm;
+    background-color: var(--bg-card);
+    background-image:
+      radial-gradient(circle at 50% 55%, rgba(197, 155, 39, 0.08) 0%, transparent 65%),
+      repeating-linear-gradient(45deg, rgba(6, 24, 68, 0.03) 0px, rgba(6, 24, 68, 0.03) 1px, transparent 1px, transparent 4px),
+      repeating-linear-gradient(-45deg, rgba(197, 155, 39, 0.03) 0px, rgba(197, 155, 39, 0.03) 1px, transparent 1px, transparent 4px);
+    border: 2px solid var(--border-col);
+    outline: 0.7pt solid var(--accent);
+    outline-offset: -1.3mm;
+    border-radius: 2.2mm;
+    padding: 2mm 2.4mm;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+    color: #0f172a; flex-shrink: 0; position: relative;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+
+  .g-header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: linear-gradient(90deg, var(--tint-bg) 0%, #ffffff 50%, var(--tint-bg) 100%);
+    padding: 0.8mm 1.2mm; border-radius: 1mm; border-bottom: 0.9pt solid var(--accent);
+  }
+  .g-brand-left { width: 41%; }
+  .g-iso { font-size: 3.6pt; font-weight: 800; color: #15803d; letter-spacing: 0.2px; }
+  .g-big-title {
+    font-size: 14.5pt; font-weight: 900; color: var(--primary); line-height: 0.95;
+    letter-spacing: 0.6px; font-family: 'Arial Black', Impact, sans-serif;
+    text-shadow: 0.4px 0.4px 0px rgba(197, 155, 39, 0.7);
+  }
+  .g-sub-title { font-size: 3.9pt; font-weight: 800; color: #9a7412; margin-top: 0.3mm; }
+
+  .g-center-seal {
+    width: 9.2mm; height: 9.2mm; border-radius: 50%; border: 1.2pt solid var(--accent);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    background: var(--primary); color: #facc15; font-size: 6pt; font-weight: 900; flex-shrink: 0;
+  }
+  .g-center-seal img { width: 100%; height: 100%; object-fit: cover; }
+
+  .g-addr-right {
+    width: 44%; text-align: left; font-size: 4pt; font-weight: 700;
+    line-height: 1.15; color: #1e293b; padding-left: 1.5mm; border-left: 0.8pt solid var(--accent);
+  }
+
+  .g-banner {
+    background: linear-gradient(90deg, var(--banner-bg) 0%, #10348c 50%, var(--banner-bg) 100%);
+    color: var(--banner-txt); text-align: center; font-size: 5.4pt; font-weight: 800;
+    letter-spacing: 0.9px; padding: 0.6mm 0; margin: 0.5mm 0; border-radius: 0.8mm;
+    border-top: 0.5pt solid var(--accent); border-bottom: 0.5pt solid var(--accent);
+  }
+
+  .g-body {
+    display: flex; justify-content: space-between; flex: 1; gap: 1.2mm; overflow: hidden; padding-top: 0.3mm;
+  }
+  .g-left-col {
+    width: 47%; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .g-rep-bar {
+    background: var(--tint-bg); border-left: 2pt solid var(--primary);
+    padding: 0.3mm 1mm; font-size: 4.9pt; font-weight: 900; color: var(--primary); margin-bottom: 0.4mm;
+  }
+  .g-spec-table { width: 100%; border-collapse: collapse; font-size: 4.7pt; line-height: 1.22; }
+  .g-spec-table td { padding: 0.14mm 0; border-bottom: 0.2pt dotted #cbd5e1; vertical-align: top; }
+  .g-spec-table td:first-child { font-weight: 800; color: #1e293b; width: 47%; }
+  .g-spec-table td:last-child { font-weight: 700; color: #0f172a; width: 53%; }
+  .g-origin-bottom {
+    background: var(--tint-bg); border: 0.5pt solid var(--accent); border-radius: 0.8mm;
+    padding: 0.25mm 1mm; font-size: 6.2pt; font-weight: 900; color: var(--primary);
+    text-transform: uppercase; margin-top: 0.3mm; text-align: center;
+  }
+
+  .g-mid-col {
+    width: 22%; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding-top: 1.1mm;
+  }
+  .g-qr-wrap {
+    text-align: center; background: #ffffff; border: 0.7pt solid var(--primary);
+    padding: 0.5mm; border-radius: 1mm; box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  }
+  .g-qr-lbl { font-size: 3.2pt; font-weight: 900; color: var(--primary); margin-bottom: 0.2mm; }
+  .g-qr-box {
+    width: 15.8mm; height: 15.8mm; background: #fff;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .g-qr-box svg, .g-qr-box img { width: 100% !important; height: 100% !important; display: block; }
+  .g-cert-badges {
+    font-size: 3.5pt; font-weight: 900; color: #facc15; background: var(--primary);
+    text-align: center; padding: 0.4mm 1mm; border-radius: 1mm; width: 100%;
+    border: 0.4pt solid var(--accent);
+  }
+
+  .g-right-col {
+    width: 31%; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;
+  }
+  .g-stone-title {
+    width: 100%; text-align: center; font-size: 5.8pt; font-weight: 900; color: var(--primary);
+    background: var(--tint-bg); border: 0.5pt solid var(--accent); border-radius: 0.8mm; padding: 0.3mm 0.4mm;
+    text-transform: uppercase; line-height: 1.05;
+  }
+  .g-photo-barcode-row {
+    display: flex; align-items: center; justify-content: flex-end; gap: 1mm; width: 100%;
+  }
+  .g-gem-photo {
+    width: 15.5mm; height: 15.5mm; border: 0.8pt solid var(--accent); border-radius: 1mm;
+    background: #f8fafc; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; font-size: 4.5pt; color: #64748b;
+  }
+  .g-gem-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .g-vert-barcode-box {
+    display: flex; align-items: center; gap: 0.4mm; height: 16.5mm;
+  }
+  .g-vert-text {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 4.3pt; font-weight: 900; color: var(--primary); letter-spacing: 0.5px;
+  }
+  .g-vert-bars {
+    width: 3.2mm; height: 16mm;
+    background: repeating-linear-gradient(180deg, #061844 0px, #061844 1px, #fff 1px, #fff 2.2px, #061844 2.2px, #061844 3.6px, #fff 3.6px, #fff 5px);
+  }
+
+  .g-sig-area {
+    width: 100%; text-align: right; border-top: 0.5pt solid var(--accent); padding-top: 0.3mm;
+  }
+  .g-sig-note { font-size: 2.9pt; color: #475569; }
+  .g-sig-name { font-size: 4.9pt; font-weight: 900; font-style: italic; color: var(--primary); }
+  .g-sig-role { font-size: 3.2pt; font-weight: 800; color: #334155; }
+
+  /* ================= A4 FULL CERTIFICATE ================= */
+  .a4-cert {
+    width: 210mm; min-height: 297mm; background: var(--bg-card); border: 4px double var(--border-col);
+    padding: 14mm 16mm; box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    display: flex; flex-direction: column; justify-content: space-between; color: #0f172a;
+  }
+  .a4-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+  .a4-logo-wrap { display: flex; align-items: center; gap: 12px; }
+  .a4-logo {
+    width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--accent);
